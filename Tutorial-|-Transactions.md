@@ -61,7 +61,15 @@ with stellar.new_transaction(account_seed, memo=('id', 78127881)) as t:
     t.pay('GBWF6NTCPGBROJIPF54XXYRLTUGBDLLORPFDK4FGQQ3IRI4T5PHCGVXV', '42')
 ```
 
-### Fee
-Each operation in transaction costs at least a base fee (which is 100 stroops). So if you submit 5 different operations in a single transaction it will cost you at-least 500 stroops. You can optionally pass, different fee than 100 stroops/operation;
+### Specifying fee
+Each operation in transaction costs at least a base fee (which is 100 stroops). So if you submit 5 different operations in a single transaction it will cost you at-least 500 stroops. You can optionally pass, different fee than 100 stroops/operation (i.e. 0.00001 XLM/operation).
 
 In Sirius, every post API will cost 100 stroops, except set_options operation when submitted in a single transaction. If you set inflation destination and auth flags in a single transaction then it will only cost you 100 stroops. 
+
+You can also specify the custom fee for transaction you are submitting. If too many transactions are submitted to stellar network, nodes propose the transactions with the highest fees for the ledger’s transaction set. Transactions that aren’t included are held for a future ledger, when fewer transactions are waiting. So providing higher fee may cause your transaction to be preferred over other transactions and can get confirmed early.
+
+```python
+#submit transaction with fee 500 stroops (instead of default 100 stroops)
+with stellar.new_transaction(account_seed, memo='high priority', fee=500) as t:
+    t.pay('GBWF6NTCPGBROJIPF54XXYRLTUGBDLLORPFDK4FGQQ3IRI4T5PHCGVXV', '42')
+```

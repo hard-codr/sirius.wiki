@@ -13,7 +13,7 @@ else:
 ```
 In above example, API will take care of retrieving current sequence for given account, incrementing it by one and then posting the transaction to network.
 
-Transaction also can be submit manually:
+Transaction also can be submitted without with-statement:
 ```python
 t = stellar.new_transaction('SBEA5I3H4ZTOVKIEPDPVEVY4DKKFHBTYFPY2BN56NLAPAWTUKEGJMEW3', memo='test-pay')
                             .pay('GBWF6NTCPGBROJIPF54XXYRLTUGBDLLORPFDK4FGQQ3IRI4T5PHCGVXV', '42')

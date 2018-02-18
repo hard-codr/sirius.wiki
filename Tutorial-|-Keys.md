@@ -1,4 +1,4 @@
-There are currently only two functions for key management.
+Currently, there are only two functions for key management.
 
 1. To generate random public key/secret key pair
 ```python

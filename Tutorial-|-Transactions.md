@@ -47,6 +47,13 @@ trx = stellar.new_transaction(account_seed, memo='test-multi-pay')
                 .submit()
 ```
 
+or using with-statement:
+```python
+with stellar.new_transaction(account_seed, memo='test-multi-pay') as trx:
+    trx.pay(to_account1, "10.01") #by default, payment is done in native asset
+    trx.pay(to_account2, "42.42", asset=('USD', usd_issuer)) #or you can specify asset
+```
+
 ### Specifying sequence and memo
 When you submit the transaction, Sirius API automatically retrieves current sequence, increments it by one and submits the transaction. In case you want to manually set sequence, say to create a complex contract which needs to be executed in particular order, you can pass sequence manually to API.
 ```python
